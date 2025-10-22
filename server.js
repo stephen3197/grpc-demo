@@ -16,7 +16,7 @@ const packageDefinition = protoLoader.loadSync(PROTO_PATH, {
 });
 const hotelProto = grpc.loadPackageDefinition(packageDefinition).hotel;
 
-// Load hotel data
+// Load hotel data //
 const hotels = JSON.parse(fs.readFileSync(HOTELS_PATH, 'utf8'));
 
 // Create gRPC server
