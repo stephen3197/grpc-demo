@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package hotel;
+
+// Service definition
+service HotelService {
+  // Streaming API for listing hotels with pagination
+  rpc GetAllHotels (HotelRequest) returns (stream HotelStreamResponse);
+}
+
+// Request with pagination info
+message HotelRequest {
+  int32 page_number = 1; // which page number to request
+  int32 page_size = 2;   // how many hotels per page
+}
+
+// Hotel info
+message Hotel {
+  string giata_id = 1;
+  string hotel_name = 2;
+  string country = 3;
+  string city = 4;
+  int32 star_rating = 5;
+  repeated string amenities = 6;
+}
+
+// Each streamed response
+message HotelStreamResponse {
+  repeated Hotel hotels = 1; // hotels for this page
+  int32 total_count = 2;     // total number of hotels
+  bool has_more = 3;         // whether more pages exist
+}
